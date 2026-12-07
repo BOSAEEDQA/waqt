@@ -12,10 +12,20 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <title>وقت — صلاة · أذكار</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
+  /* الخطوط محلية داخل مجلد fonts — تشتغل بدون نت من أول مرة */
+  @font-face{font-family:"Amiri";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+  @font-face{font-family:"Amiri";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Amiri";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+  @font-face{font-family:"Amiri";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/amiri-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/plex-arabic-300.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+  @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/plex-latin-300.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-arabic-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+  @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plex-arabic-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+  @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plex-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-arabic-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+  @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
   :root{
     --bg:#0b0f14; --panel:#121820; --panel2:#18202b; --line:#222c39;
     --text:#e8edf3; --muted:#8a97a8; --accent:#d9b36c; --accent2:#5fb39a;
@@ -328,7 +338,7 @@ const LS = {
   get:(k,d)=>{try{const v=localStorage.getItem('waqt.'+k);return v?JSON.parse(v):d}catch{return d}},
   set:(k,v)=>localStorage.setItem('waqt.'+k,JSON.stringify(v)),
 };
-let loc = LS.get('loc', {n:'الرياض', lat:24.7136, lng:46.6753, tz:null, m:'makkah'});
+let loc = LS.get('loc', {n:'الدوحة', lat:25.2854, lng:51.5310, tz:3, m:'qatar'});
 let asrF = LS.get('asr', 1);
 const NAMES={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
 const ORDER=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
@@ -481,6 +491,7 @@ const ADHKAR=[
   {c:10, x:'اللهم صل وسلم على نبينا محمد'},
 ];
 
+const repTxt=n=>n===1?'مرة واحدة':n===2?'مرتين':(n<=10?'يُكرر '+n+' مرات':'يُكرر '+n+' مرة');
 let tab='m';
 function listFor(k){ return ADHKAR.filter(a=>!a.only||a.only===k).map(a=>({...a, x:typeof a.x==='object'?a.x[k]:a.x})); }
 function progKey(k){ return 'dk2.'+todayKey()+'.'+k; }
@@ -495,7 +506,7 @@ function renderAdhkar(){
     return `<div class="dk ${done?'done':''}" data-i="${i}">
       ${a.t?`<div class="title">${a.t}</div>`:''}
       <div class="txt">${a.x.replace(/\n/g,'<br>')}</div>
-      <div class="foot"><span class="rep">${a.c>1?'يُكرر '+a.c+' مرات':'مرة واحدة'}</span>
+      <div class="foot"><span class="rep">${repTxt(a.c)}</span>
       <div class="cnt">${done?'✓':left}</div></div></div>`;
   }).join('');
   updateProgress();
@@ -536,7 +547,7 @@ const RC=2*Math.PI*34;
 function tbCard(t){
   const prog=t.target? (t.count && t.count%t.target===0 ? 1 : (t.count%t.target)/t.target) : 0;
   const rounds=t.target? Math.floor(t.count/t.target):0;
-  const meta=t.target? `الهدف ${t.target}${rounds?` · أتممته ${rounds===1?'مرة':rounds+' مرات'}`:''}` : 'اضغط للعد';
+  const meta=t.target? `الهدف ${t.target}${rounds?` · أتممته ${rounds===1?'مرة':rounds===2?'مرتين':rounds<=10?rounds+' مرات':rounds+' مرة'}`:''}` : 'اضغط للعد';
   return `<div class="tb" data-id="${t.id}">
     <button class="more" data-more="${t.id}" aria-label="خيارات">⋯</button>
     <div class="tx">${esc(t.text)}</div>
