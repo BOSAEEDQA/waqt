@@ -691,7 +691,14 @@ document.addEventListener('click',()=>{ try{actx=actx||new (window.AudioContext|
 if(!LS.get('loc',null)) setTimeout(()=>$('locBtn').click(),600);
 
 // offline support
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  // لما تنزل نسخة جديدة وتستلم التطبيق، الصفحة تحدّث نفسها مرة وحدة
+  const hadSW=!!navigator.serviceWorker.controller; let reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(hadSW && !reloaded){ reloaded=true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+  // لما يرجع التطبيق من الخلفية، يشيّك على نسخة جديدة
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{}); });
+}
 // iPhone: show "add to home screen" hint once, only in Safari (not when already installed)
 { const ios=/iphone|ipad|ipod/i.test(navigator.userAgent), standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
   if(ios && !standalone && !LS.get('installHint',false)) $('install').classList.add('show');
